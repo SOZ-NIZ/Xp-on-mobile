@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Windows XP Web</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#3a6ea5;
+  overflow:hidden;
+}
+
+/* Desktop */
+#desktop{
+  padding:10px;
+  color:white;
+}
+
+.icon{
+  width:80px;
+  text-align:center;
+  font-size:12px;
+  margin:10px;
+}
+
+.icon img{width:48px}
+
+/* Taskbar */
+#taskbar{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  height:40px;
+  background:linear-gradient(#245edb,#3a6ea5);
+  display:flex;
+  align-items:center;
+  z-index:100;
+}
+
+#start{
+  background:linear-gradient(#3dbb3d,#1f7a1f);
+  color:white;
+  padding:6px 14px;
+  margin-left:6px;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+#clock{
+  margin-left:auto;
+  margin-right:10px;
+  color:white;
+}
+
+/* Start Menu */
+#startMenu{
+  position:fixed;
+  bottom:40px;
+  left:6px;
+  width:200px;
+  background:#ece9d8;
+  border:2px solid #0831d9;
+  display:none;
+  z-index:99;
+}
+
+.start-header{
+  background:linear-gradient(#0058ee,#3a7bff);
+  color:white;
+  padding:8px;
+  font-weight:bold;
+}
+
+.start-item{
+  padding:8px;
+  border-top:1px solid #c0c0c0;
+}
+
+.start-item:active{
+  background:#316ac5;
+  color:white;
+}
+
+/* Window */
+.window{
+  position:absolute;
+  top:60px;
+  left:40px;
+  width:300px;
+  background:#ece9d8;
+  border:2px solid #0831d9;
+  display:none;
+  z-index:50;
+}
+
+.titlebar{
+  background:linear-gradient(#0058ee,#3a7bff);
+  color:white;
+  padding:6px;
+  cursor:move;
+}
+
+.close{
+  float:right;
+  font-weight:bold;
+}
+
+.content{
+  padding:8px;
+  background:white;
+}
+
+/* Notepad */
+textarea{
+  width:100%;
+  height:180px;
+  border:none;
+  outline:none;
+  resize:none;
+  font-family:monospace;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Desktop -->
+<div id="desktop">
+  <div class="icon" onclick="openApp('notepad')">
+    <img src="https://i.imgur.com/0Z8FJ0G.png">
+    <div>Notepad</div>
+  </div>
+</div>
+
+<!-- Start Menu -->
+<div id="startMenu">
+  <div class="start-header">Windows XP</div>
+  <div class="start-item" onclick="openApp('notepad')">Notepad</div>
+  <div class="start-item" onclick="alert('Shut down (fake)')">Shut Down</div>
+</div>
+
+<!-- Taskbar -->
+<div id="taskbar">
+  <div id="start" onclick="toggleStart()">Start</div>
+  <div id="clock"></div>
+</div>
+
+<!-- Notepad Window -->
+<div class="window" id="notepad">
+  <div class="titlebar" onpointerdown="drag(event,this.parentElement)">
+    Notepad
+    <span class="close" onclick="closeApp('notepad')">✖</span>
+  </div>
+  <div class="content">
+    <textarea placeholder="Type here..."></textarea>
+  </div>
+</div>
+
+<script>
+function toggleStart(){
+  startMenu.style.display =
+    startMenu.style.display==="block"?"none":"block";
+}
+
+function openApp(id){
+  document.getElementById(id).style.display="block";
+  startMenu.style.display="none";
+}
+
+function closeApp(id){
+  document.getElementById(id).style.display="none";
+}
+
+/* Clock */
+setInterval(()=>{
+  clock.innerText=new Date().toLocaleTimeString([],{
+    hour:'2-digit',minute:'2-digit'
+  });
+},1000);
+
+/* Drag windows (touch + mouse) */
+function drag(e,el){
+  e.preventDefault();
+  let x=e.clientX, y=e.clientY;
+  document.onpointermove = ev=>{
+    el.style.left = el.offsetLeft + ev.clientX - x + "px";
+    el.style.top  = el.offsetTop  + ev.clientY - y + "px";
+    x=ev.clientX; y=ev.clientY;
+  };
+  document.onpointerup = ()=>{
+    document.onpointermove=null;
+  };
+}
+</script>
+
+</body>
+</html>
